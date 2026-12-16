@@ -27,6 +27,31 @@ class UserService {
             throw error;
         }
     }
+    // when user sign in or login we need to generate token for the user 
+    // first we need to check there credentials and generate token for them 
+    async signIn(email, plainPassword) {
+    try {
+        // step 1 -> fetch the user using the email
+        const user = await this.userRepository.getByEmail(email);
+
+        // step 2 -> compare incoming plain password with stored encrypted password
+        const passwordMatch = this.checkPassword(plainPassword, user.password);
+
+        if (!passwordMatch) {
+            console.log("Password doesn't match");
+            throw { error: 'Incorrect password' };
+        }
+
+        // step 3 -> if passwords match then create a token and send it to the user
+        const newJWT = this.createToken({ email: user.email, id: user.id });
+        return newJWT;
+
+    } catch (error) {
+        console.log("Something went wrong in the sign in process");
+        throw error;
+    }
+}
+
     // for creating jwt token for the user 
     // this is business logic so kept in service layer 
     createToken(user){
