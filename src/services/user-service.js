@@ -1,5 +1,6 @@
 const jwt = require("jsonwebtoken");
 
+const bcrypt = require('bcrypt');
 const {JWT_KEY} = require('../config/serverConfig');
 const UserRepository = require('../repository/user-repository');
 class UserService {
@@ -50,6 +51,17 @@ class UserService {
             throw error;
         }
     }
+    // when user want to login with the mail and we check the password
+    // in database password stored in encrypted so we need to fetch and check with user enterd password and encrypted data base password for the user
+    checkPassword(userInputPlainPassword,encryptedPassword){
+        try{
+            return bcrypt.compareSync(userInputPlainPassword,encryptedPassword)
+        }catch(error){
+            console.log("something went wrong in token creation");
+            throw error;
+        }
+    }
+
 }
 
 module.exports = UserService;
