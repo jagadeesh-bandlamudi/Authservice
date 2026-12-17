@@ -19,5 +19,10 @@ router.get(
     '/isAuthenticated',
     userController.isAuthenticated
 );
+router.get(
+    '/isAdmin',
+    AuthRequestValidators.validateIsAdminRequest,
+    userController.isAdmin
+);
 
 module.exports = router;
