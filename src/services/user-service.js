@@ -1,8 +1,11 @@
 const jwt = require("jsonwebtoken");
 
 const bcrypt = require('bcrypt');
+
 const {JWT_KEY} = require('../config/serverConfig');
+
 const UserRepository = require('../repository/user-repository');
+
 class UserService {
     constructor() {
         this.userRepository = new UserRepository();

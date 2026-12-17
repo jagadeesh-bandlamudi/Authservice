@@ -23,6 +23,7 @@ class UserRepository {
             throw error;
         }
     }
+    // get the user details by id
     async getById(userId){
         try{
             const user = await User.findByPk(userId,{
@@ -36,6 +37,7 @@ class UserRepository {
         }
 
     }
+    // get the user detailes by given email
     async getByEmail(userEmail) {
     try {
         const user = await User.findOne({
